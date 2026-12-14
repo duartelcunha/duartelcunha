@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>duartelcunha // v12 Compact Studio Profile</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: #080b10;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .surface {
+      padding: 28px 24px 48px;
+      border-bottom: 1px solid #2b323b;
+    }
+    .theme-dark {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --link: #58a6ff;
+      --sel-bg: #f2f1ec;
+      --sel-fg: #09090b;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .theme-light {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --border: #d0d7de;
+      --border-muted: #d8dee4;
+      --text: #1f2328;
+      --muted: #59636e;
+      --link: #0969da;
+      --sel-bg: #0d0e10;
+      --sel-fg: #f4f4f0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .surface ::selection {
+      background: var(--sel-bg);
+      color: var(--sel-fg);
+    }
+    .surface a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+    .surface-bar {
+      max-width: 1180px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border-muted);
+      padding-bottom: 10px;
+    }
+    .gh-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .gh-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .avatar-circle {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .id-block h1 {
+      margin: 4px 0 0;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .id-block .handle {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+    .bio {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .meta-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .meta-list a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .meta-list a:hover {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .gh-main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .gh-readme-box {
+      padding: 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-width: 0;
+    }
+    .gh-box-header {
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .gh-box-header strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .markdown-body {
+      font-size: 15px;
+      color: var(--text);
+      min-width: 0;
+    }
+    .hero-wrap {
+      margin: 0 0 18px;
+      width: 100%;
+    }
+    .hero-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .markdown-body h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .markdown-body p {
+      margin: 0 0 14px;
+      max-width: 72ch;
+    }
+    .markdown-body p:last-child {
+      margin-bottom: 0;
+    }
+    .showcase-row {
+      margin: 0 0 9px;
+      font-size: 0;
+      line-height: 0;
+    }
+    .showcase-row a,
+    .showcase-row .card-static {
+      display: inline-block;
+      width: 33.3333%;
+      vertical-align: top;
+      text-decoration: none;
+    }
+    .showcase-row img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .stack-table th,
+    .stack-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .stack-table thead th {
+      font-weight: 600;
+      background: var(--bg-subtle);
+    }
+    .stack-table tbody tr:nth-child(2n) {
+      background: var(--bg-subtle);
+    }
+    .stack-table tbody td:first-child {
+      white-space: nowrap;
+      font-weight: 500;
+      width: 168px;
+    }
+    .markdown-body a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .markdown-body a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .pinned-section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pin-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pin-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pin-top a {
+      color: var(--link);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .pin-badge {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 7px;
+      line-height: 18px;
+    }
+    .pin-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .pin-foot {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pin-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pin-lang i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    @media (max-width: 860px) {
+      .surface { padding: 18px 14px 32px; }
+      .gh-layout { grid-template-columns: 1fr; gap: 18px; }
+      .avatar-circle { width: 96px; height: 96px; }
+      .gh-readme-box { padding: 14px; }
+      .pin-grid { grid-template-columns: 1fr; }
+      .stack-table { font-size: 13px; }
+      .stack-table th, .stack-table td { padding: 7px 9px; }
+      .stack-table tbody td:first-child { white-space: normal; width: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="surface theme-dark" data-theme="dark">
+    <div class="surface-bar">
+      <span>GitHub Dark (#0D1117)</span>
+      <span>github.com/duartelcunha</span>
+    </div>
+    <div class="gh-layout">
+      <aside class="gh-sidebar">
+        <img class="avatar-circle" src="./assets/avatar.png" alt="Duarte Cunha avatar">
+        <div class="id-block">
+          <h1>Duarte Cunha</h1>
+          <p class="handle">duartelcunha</p>
+        </div>
+        <p class="bio">AI and automation engineer at Deleg8lab. Building multi-agent systems, workflow automations, and local-first desktop software.</p>
+        <ul class="meta-list">
+          <li>Deleg8lab</li>
+          <li>Lisbon, Portugal</li>
+          <li><a href="https://linkedin.com/in/duartecunha-it">linkedin.com/in/duartecunha-it</a></li>
+          <li><a href="mailto:duartelcunha.pt@gmail.com">duartelcunha.pt@gmail.com</a></li>
+        </ul>
+      </aside>
+      <main class="gh-main">
+        <div class="gh-readme-box">
+          <div class="gh-box-header">
+            <span><strong>duartelcunha</strong> / README.md</span>
+          </div>
+          <article class="markdown-body">
+            <div class="hero-wrap">
+              <img src="./assets/hero-dark.svg" width="100%" alt="Duarte Cunha animated hero">
+            </div>
+            <p class="intro">Three years building production AI agents and unattended workflow systems at Deleg8lab in Lisbon, following cybersecurity training at ISTEC. Outside client work, I build local-first desktop software, mobile tools, and developer systems.</p>
+            <h3>Open source</h3>
+            <div class="showcase-row"><a href="https://github.com/duartelcunha/Racks"><img src="./assets/card-racks-dark.svg" width="33%" alt="Racks: floating desktop file organizer for Windows built in C# and .NET WPF."></a><a href="https://github.com/duartelcunha/SimpleCAD"><img src="./assets/card-simplecad-dark.svg" width="33%" alt="SimpleCAD: offline 2D and 3D interior floorplan studio built with JavaScript and Rust WebView2."></a></div>
+            <h3>Private builds</h3>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-agents-dark.svg" width="33%" alt="Multi-Agent Workspace: desktop workspace coordinating multiple AI coding agents."></span><span class="card-static"><img src="./assets/card-writing-dark.svg" width="33%" alt="Offline Writing Engine: system-wide bilingual autocorrect running in local RAM."></span><span class="card-static"><img src="./assets/card-mobile-dark.svg" width="33%" alt="Local Mobile Assistant: offline mobile workspace with on-device AI proposals."></span></div>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-mapper-dark.svg" width="33%" alt="Codebase Mapper: deterministic repo scanner and interactive architecture map."></span><span class="card-static"><img src="./assets/card-writing3d-dark.svg" width="33%" alt="3D Writing Environment: Unreal Engine 5 writing room with ProseMirror."></span><span class="card-static"><img src="./assets/card-copilot-dark.svg" width="33%" alt="Audio-Vision Copilot: real-time audio transcription and desktop vision assistant."></span></div>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-ops-dark.svg" width="33%" alt="Local Ops Workspace: local browser desk tracking customer service requests."></span><span class="card-static"><img src="./assets/card-portfolio-dark.svg" width="33%" alt="Interactive Portfolio: zero-build static portfolio with Web Audio physics."></span><span class="card-static"><img src="./assets/card-harness-dark.svg" width="33%" alt="Verification Harness: cross-repo stack detector and automated quality gates."></span></div>
+            <h3>Stack</h3>
+            <table class="stack-table">
+              <thead>
+                <tr><th>Area</th><th>Tools</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AI and agents</td><td>Claude Agent SDK, OpenAI Codex, Agent Client Protocol, MCP, LangGraph, Whisper STT, ML.NET, pgvector</td></tr>
+                <tr><td>Languages</td><td>TypeScript, Rust, C# (.NET 10), C++, Python, JavaScript, PowerShell</td></tr>
+                <tr><td>Desktop, mobile, 3D</td><td>Electron, Tauri (Win32, macOS), WPF, Rust WebView2, React Native, Expo, Unreal Engine 5.8, ProseMirror, Tree-sitter WASM, React Flow</td></tr>
+                <tr><td>Backend and data</td><td>React 19, Next.js, Vite, Tailwind CSS, FastAPI, Node.js, SQLite, PostgreSQL, Supabase</td></tr>
+                <tr><td>Testing and release</td><td>Playwright, Vitest, Jest, Maestro, xUnit, Rust proptest and criterion, GitHub Actions, SignPath, Docker, Cloudflare Workers, Vercel, GCP, n8n</td></tr>
+              </tbody>
+            </table>
+            <h3>Contact</h3>
+            <p>Open to engineering roles and automation projects. Reach me by <a href="mailto:duartelcunha.pt@gmail.com">email</a> or on <a href="https://linkedin.com/in/duartecunha-it">LinkedIn</a>.</p>
+          </article>
+        </div>
+        <div class="pinned-section">
+          <h2>Pinned</h2>
+          <div class="pin-grid">
+            <div class="pin-card"><div class="pin-top"><a href="https://github.com/duartelcunha/Racks">Racks</a><span class="pin-badge">Public</span></div><p class="pin-desc">Fast desktop organizer for Windows. Drag anything in, no duplicates, no data loss.</p><div class="pin-foot"><span class="pin-lang"><i style="background:#178600"></i>C#</span><span class="pin-stat">&#9734; 22</span></div></div><div class="pin-card"><div class="pin-top"><a href="https://github.com/duartelcunha/SimpleCAD">SimpleCAD</a><span class="pin-badge">Public</span></div><p class="pin-desc">Offline 2D and 3D interior floorplan studio. CAD, SAT collision detection, cable routing, and Win32 WebView2 shell.</p><div class="pin-foot"><span class="pin-lang"><i style="background:#f1e05a"></i>JavaScript</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+  <section class="surface theme-light" data-theme="light">
+    <div class="surface-bar">
+      <span>GitHub Light (#FFFFFF)</span>
+      <span>github.com/duartelcunha</span>
+    </div>
+    <div class="gh-layout">
+      <aside class="gh-sidebar">
+        <img class="avatar-circle" src="./assets/avatar.png" alt="Duarte Cunha avatar">
+        <div class="id-block">
+          <h1>Duarte Cunha</h1>
+          <p class="handle">duartelcunha</p>
+        </div>
+        <p class="bio">AI and automation engineer at Deleg8lab. Building multi-agent systems, workflow automations, and local-first desktop software.</p>
+        <ul class="meta-list">
+          <li>Deleg8lab</li>
+          <li>Lisbon, Portugal</li>
+          <li><a href="https://linkedin.com/in/duartecunha-it">linkedin.com/in/duartecunha-it</a></li>
+          <li><a href="mailto:duartelcunha.pt@gmail.com">duartelcunha.pt@gmail.com</a></li>
+        </ul>
+      </aside>
+      <main class="gh-main">
+        <div class="gh-readme-box">
+          <div class="gh-box-header">
+            <span><strong>duartelcunha</strong> / README.md</span>
+          </div>
+          <article class="markdown-body">
+            <div class="hero-wrap">
+              <img src="./assets/hero-light.svg" width="100%" alt="Duarte Cunha animated hero">
+            </div>
+            <p class="intro">Three years building production AI agents and unattended workflow systems at Deleg8lab in Lisbon, following cybersecurity training at ISTEC. Outside client work, I build local-first desktop software, mobile tools, and developer systems.</p>
+            <h3>Open source</h3>
+            <div class="showcase-row"><a href="https://github.com/duartelcunha/Racks"><img src="./assets/card-racks-light.svg" width="33%" alt="Racks: floating desktop file organizer for Windows built in C# and .NET WPF."></a><a href="https://github.com/duartelcunha/SimpleCAD"><img src="./assets/card-simplecad-light.svg" width="33%" alt="SimpleCAD: offline 2D and 3D interior floorplan studio built with JavaScript and Rust WebView2."></a></div>
+            <h3>Private builds</h3>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-agents-light.svg" width="33%" alt="Multi-Agent Workspace: desktop workspace coordinating multiple AI coding agents."></span><span class="card-static"><img src="./assets/card-writing-light.svg" width="33%" alt="Offline Writing Engine: system-wide bilingual autocorrect running in local RAM."></span><span class="card-static"><img src="./assets/card-mobile-light.svg" width="33%" alt="Local Mobile Assistant: offline mobile workspace with on-device AI proposals."></span></div>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-mapper-light.svg" width="33%" alt="Codebase Mapper: deterministic repo scanner and interactive architecture map."></span><span class="card-static"><img src="./assets/card-writing3d-light.svg" width="33%" alt="3D Writing Environment: Unreal Engine 5 writing room with ProseMirror."></span><span class="card-static"><img src="./assets/card-copilot-light.svg" width="33%" alt="Audio-Vision Copilot: real-time audio transcription and desktop vision assistant."></span></div>
+            <div class="showcase-row"><span class="card-static"><img src="./assets/card-ops-light.svg" width="33%" alt="Local Ops Workspace: local browser desk tracking customer service requests."></span><span class="card-static"><img src="./assets/card-portfolio-light.svg" width="33%" alt="Interactive Portfolio: zero-build static portfolio with Web Audio physics."></span><span class="card-static"><img src="./assets/card-harness-light.svg" width="33%" alt="Verification Harness: cross-repo stack detector and automated quality gates."></span></div>
+            <h3>Stack</h3>
+            <table class="stack-table">
+              <thead>
+                <tr><th>Area</th><th>Tools</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AI and agents</td><td>Claude Agent SDK, OpenAI Codex, Agent Client Protocol, MCP, LangGraph, Whisper STT, ML.NET, pgvector</td></tr>
+                <tr><td>Languages</td><td>TypeScript, Rust, C# (.NET 10), C++, Python, JavaScript, PowerShell</td></tr>
+                <tr><td>Desktop, mobile, 3D</td><td>Electron, Tauri (Win32, macOS), WPF, Rust WebView2, React Native, Expo, Unreal Engine 5.8, ProseMirror, Tree-sitter WASM, React Flow</td></tr>
+                <tr><td>Backend and data</td><td>React 19, Next.js, Vite, Tailwind CSS, FastAPI, Node.js, SQLite, PostgreSQL, Supabase</td></tr>
+                <tr><td>Testing and release</td><td>Playwright, Vitest, Jest, Maestro, xUnit, Rust proptest and criterion, GitHub Actions, SignPath, Docker, Cloudflare Workers, Vercel, GCP, n8n</td></tr>
+              </tbody>
+            </table>
+            <h3>Contact</h3>
+            <p>Open to engineering roles and automation projects. Reach me by <a href="mailto:duartelcunha.pt@gmail.com">email</a> or on <a href="https://linkedin.com/in/duartecunha-it">LinkedIn</a>.</p>
+          </article>
+        </div>
+        <div class="pinned-section">
+          <h2>Pinned</h2>
+          <div class="pin-grid">
+            <div class="pin-card"><div class="pin-top"><a href="https://github.com/duartelcunha/Racks">Racks</a><span class="pin-badge">Public</span></div><p class="pin-desc">Fast desktop organizer for Windows. Drag anything in, no duplicates, no data loss.</p><div class="pin-foot"><span class="pin-lang"><i style="background:#178600"></i>C#</span><span class="pin-stat">&#9734; 22</span></div></div><div class="pin-card"><div class="pin-top"><a href="https://github.com/duartelcunha/SimpleCAD">SimpleCAD</a><span class="pin-badge">Public</span></div><p class="pin-desc">Offline 2D and 3D interior floorplan studio. CAD, SAT collision detection, cable routing, and Win32 WebView2 shell.</p><div class="pin-foot"><span class="pin-lang"><i style="background:#f1e05a"></i>JavaScript</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+</body>
+</html>

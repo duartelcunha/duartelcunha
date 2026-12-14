@@ -1,0 +1,196 @@
+meta:
+  version: "12.0"
+  edition: "Monochrome Generative Hero + Compact Studio Cards"
+  location: "Lisbon, Portugal"
+  location_short: "Lisbon, PT"
+
+identity:
+  name: "Duarte Cunha"
+  handle: "duartelcunha"
+  handle_at: "@duartelcunha"
+  role_short: "AI and automation engineer"
+  domain_line: "Agents, systems, native desktop"
+  company: "Deleg8lab"
+  footer_left: "Deleg8lab  /  Lisbon, PT"
+  bio: "AI and automation engineer at Deleg8lab. Building multi-agent systems, workflow automations, and local-first desktop software."
+  intro: "Three years building production AI agents and unattended workflow systems at Deleg8lab in Lisbon, following cybersecurity training at ISTEC. Outside client work, I build local-first desktop software, mobile tools, and developer systems."
+
+themes:
+  dark:
+    canvas: "#0D1117"
+    surface: "#09090B"
+    surface_alt: "#111216"
+    border: "#26282F"
+    divider: "#1E2027"
+    ink_primary: "#F2F1EC"
+    ink_secondary: "#B0B4BE"
+    ink_muted: "#898E99"
+    card_ink_muted: "#A3AAB7"
+    dot_low: "#262932"
+    dot_mid: "#848994"
+    dot_high: "#F2F1EC"
+  light:
+    canvas: "#FFFFFF"
+    surface: "#F4F4F0"
+    surface_alt: "#ECECE6"
+    border: "#D2D2CB"
+    divider: "#DFDFD8"
+    ink_primary: "#0D0E10"
+    ink_secondary: "#3D4048"
+    ink_muted: "#565A63"
+    card_ink_muted: "#494E58"
+    dot_low: "#D0D0C8"
+    dot_mid: "#5F636D"
+    dot_high: "#0D0E10"
+
+projects:
+  - id: "racks"
+    group: "open_source"
+    slot: "left"
+    name: "Racks"
+    url: "https://github.com/duartelcunha/Racks"
+    stack_label: "C# / .NET / WPF"
+    alt: "Racks: floating desktop file organizer for Windows built in C# and .NET WPF."
+    seed: "11"
+    drift_delay: "-1.8s"
+    tones:
+      dark:  { grad_0: "#323D4C", grad_25: "#232B36", grad_55: "#141820", grad_82: "#0C0E13", vignette: "#050608", border: "#2B323F" }
+      light: { grad_0: "#C4CED9", grad_25: "#D3DBE3", grad_55: "#E3E7EB", grad_82: "#EEEEEC", vignette: "#E6E6DF", border: "#C5CCD4" }
+  - id: "simplecad"
+    group: "open_source"
+    slot: "mid"
+    name: "SimpleCAD"
+    url: "https://github.com/duartelcunha/SimpleCAD"
+    stack_label: "JS / Rust / WebView2"
+    alt: "SimpleCAD: offline 2D and 3D interior floorplan studio built with JavaScript and Rust WebView2."
+    seed: "17"
+    drift_delay: "-5.4s"
+    tones:
+      dark:  { grad_0: "#3D352B", grad_25: "#2A241D", grad_55: "#181511", grad_82: "#0E0C0B", vignette: "#070605", border: "#362F27" }
+      light: { grad_0: "#D7CFC4", grad_25: "#E1DBD2", grad_55: "#ECE8E1", grad_82: "#F1EFEA", vignette: "#E8E4DC", border: "#CFC8BE" }
+  - id: "agents"
+    group: "private_row_1"
+    slot: "left"
+    name: "Multi-Agent Workspace"
+    url: ""
+    stack_label: "TS / Electron / MCP"
+    alt: "Multi-Agent Workspace: desktop workspace coordinating multiple AI coding agents."
+    seed: "23"
+    drift_delay: "-4.2s"
+    tones:
+      dark:  { grad_0: "#2E3156", grad_25: "#20223D", grad_55: "#131424", grad_82: "#0C0D14", vignette: "#050509", border: "#2E314D" }
+      light: { grad_0: "#C6C9E3", grad_25: "#D5D7EB", grad_55: "#E4E5F0", grad_82: "#EFEFF0", vignette: "#E7E7E0", border: "#C3C6DA" }
+  - id: "writing"
+    group: "private_row_1"
+    slot: "mid"
+    name: "Offline Writing Engine"
+    url: ""
+    stack_label: "Rust / Tauri / Win32"
+    alt: "Offline Writing Engine: system-wide bilingual autocorrect running in local RAM."
+    seed: "29"
+    drift_delay: "-8.6s"
+    tones:
+      dark:  { grad_0: "#2E3D2B", grad_25: "#202B1E", grad_55: "#131912", grad_82: "#0B0E0B", vignette: "#050705", border: "#2B3729" }
+      light: { grad_0: "#C9D6C6", grad_25: "#D7E1D5", grad_55: "#E6ECE4", grad_82: "#EFF1EC", vignette: "#E5EAE2", border: "#C4CFC1" }
+  - id: "mobile"
+    group: "private_row_1"
+    slot: "right"
+    name: "Local Mobile Assistant"
+    url: ""
+    stack_label: "React Native / SQLite"
+    alt: "Local Mobile Assistant: offline mobile workspace with on-device AI proposals."
+    seed: "37"
+    drift_delay: "-2.9s"
+    tones:
+      dark:  { grad_0: "#223C32", grad_25: "#182A23", grad_55: "#101A16", grad_82: "#0A0F0D", vignette: "#040706", border: "#233830" }
+      light: { grad_0: "#C1D6CE", grad_25: "#D1E1DB", grad_55: "#E2ECE7", grad_82: "#EEF1EE", vignette: "#E2EAE6", border: "#BED0C9" }
+  - id: "mapper"
+    group: "private_row_2"
+    slot: "left"
+    name: "Codebase Mapper"
+    url: ""
+    stack_label: "TS / Tree-sitter / MCP"
+    alt: "Codebase Mapper: deterministic repo scanner and interactive architecture map."
+    seed: "41"
+    drift_delay: "-10.1s"
+    tones:
+      dark:  { grad_0: "#293947", grad_25: "#1D2832", grad_55: "#12181E", grad_82: "#0B0E11", vignette: "#050608", border: "#293642" }
+      light: { grad_0: "#C3D0DC", grad_25: "#D2DCE5", grad_55: "#E3E9EE", grad_82: "#EEF0F0", vignette: "#E3E8EC", border: "#C2CDD7" }
+  - id: "writing3d"
+    group: "private_row_2"
+    slot: "mid"
+    name: "3D Writing Environment"
+    url: ""
+    stack_label: "C++ / UE5 / ProseMirror"
+    alt: "3D Writing Environment: Unreal Engine 5 writing room with ProseMirror."
+    seed: "47"
+    drift_delay: "-6.4s"
+    tones:
+      dark:  { grad_0: "#423226", grad_25: "#2E231A", grad_55: "#1B1510", grad_82: "#0F0C0A", vignette: "#070504", border: "#3B2E24" }
+      light: { grad_0: "#DACBC0", grad_25: "#E3D7CE", grad_55: "#EDE6DF", grad_82: "#F2EFEA", vignette: "#EAE3DC", border: "#D0C4BA" }
+  - id: "copilot"
+    group: "private_row_2"
+    slot: "right"
+    name: "Audio-Vision Copilot"
+    url: ""
+    stack_label: "TS / Electron / Whisper"
+    alt: "Audio-Vision Copilot: real-time audio transcription and desktop vision assistant."
+    seed: "53"
+    drift_delay: "-12.2s"
+    tones:
+      dark:  { grad_0: "#452B28", grad_25: "#301E1C", grad_55: "#1C1211", grad_82: "#100B0B", vignette: "#070404", border: "#3E2825" }
+      light: { grad_0: "#DDC8C5", grad_25: "#E5D6D3", grad_55: "#EEE5E3", grad_82: "#F2EEEC", vignette: "#EAE2E0", border: "#D3C2BF" }
+  - id: "ops"
+    group: "private_row_3"
+    slot: "left"
+    name: "Local Ops Workspace"
+    url: ""
+    stack_label: "TS / React / Fluent UI"
+    alt: "Local Ops Workspace: local browser desk tracking customer service requests."
+    seed: "59"
+    drift_delay: "-3.6s"
+    tones:
+      dark:  { grad_0: "#3E342B", grad_25: "#2B241E", grad_55: "#191512", grad_82: "#0E0C0B", vignette: "#060504", border: "#383028" }
+      light: { grad_0: "#D7CEC5", grad_25: "#E1DAD3", grad_55: "#ECE8E2", grad_82: "#F1EFEA", vignette: "#E8E4DD", border: "#CEC6BE" }
+  - id: "portfolio"
+    group: "private_row_3"
+    slot: "mid"
+    name: "Interactive Portfolio"
+    url: ""
+    stack_label: "HTML / JS / Cloudflare"
+    alt: "Interactive Portfolio: zero-build static portfolio with Web Audio physics."
+    seed: "67"
+    drift_delay: "-7.5s"
+    tones:
+      dark:  { grad_0: "#243C42", grad_25: "#192A2F", grad_55: "#101A1D", grad_82: "#0A0F11", vignette: "#040708", border: "#25393F" }
+      light: { grad_0: "#C1D5DA", grad_25: "#D1E0E4", grad_55: "#E2EBED", grad_82: "#EEF0F0", vignette: "#E1E9EB", border: "#BFCFD3" }
+  - id: "harness"
+    group: "private_row_3"
+    slot: "right"
+    name: "Verification Harness"
+    url: ""
+    stack_label: "Node.js / CLI / Gates"
+    alt: "Verification Harness: cross-repo stack detector and automated quality gates."
+    seed: "73"
+    drift_delay: "-11.1s"
+    tones:
+      dark:  { grad_0: "#273844", grad_25: "#1C2830", grad_55: "#12181D", grad_82: "#0B0E11", vignette: "#040608", border: "#273641" }
+      light: { grad_0: "#C3D0D9", grad_25: "#D2DCE3", grad_55: "#E3E9ED", grad_82: "#EEF0F0", vignette: "#E2E8EC", border: "#C1CDD5" }
+
+stack_lines:
+  - area: "AI and agents"
+    tools: "Claude Agent SDK, OpenAI Codex, Agent Client Protocol, MCP, LangGraph, Whisper STT, ML.NET, pgvector"
+  - area: "Languages"
+    tools: "TypeScript, Rust, C# (.NET 10), C++, Python, JavaScript, PowerShell"
+  - area: "Desktop, mobile, 3D"
+    tools: "Electron, Tauri (Win32, macOS), WPF, Rust WebView2, React Native, Expo, Unreal Engine 5.8, ProseMirror, Tree-sitter WASM, React Flow"
+  - area: "Backend and data"
+    tools: "React 19, Next.js, Vite, Tailwind CSS, FastAPI, Node.js, SQLite, PostgreSQL, Supabase"
+  - area: "Testing and release"
+    tools: "Playwright, Vitest, Jest, Maestro, xUnit, Rust proptest and criterion, GitHub Actions, SignPath, Docker, Cloudflare Workers, Vercel, GCP, n8n"
+
+contact:
+  availability: "Open to engineering roles and automation projects."
+  email: "duartelcunha.pt@gmail.com"
+  linkedin_url: "https://linkedin.com/in/duartecunha-it"
+  linkedin_label: "LinkedIn"

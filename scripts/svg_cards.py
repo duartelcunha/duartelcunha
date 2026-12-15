@@ -1,4 +1,4 @@
-"""Deterministic compact studio card SVG (288x88) and portrait avatar PNG builders."""
+"""Deterministic compact studio card SVG (288x88) and DC monogram avatar PNG builders."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from glyphs import GLYPH_REGISTRY
 from svg_hero import _path_text, _wcag_ratio, fmt
@@ -163,61 +163,56 @@ def build_compact_card_svg(
     return svg
 
 
-def build_avatar_png(out_path: Path, assets_src_dir: Path) -> None:
-    """Create natural, clean dark-studio portrait avatar (512x512) from RGBA cutout."""
-    import cv2
-
-    cutout_path = assets_src_dir / "duarte_clean.png"
-    if not cutout_path.exists():
-        raise FileNotFoundError(f"Missing portrait cutout: {cutout_path}")
+def build_avatar_png(out_path: Path, _assets_src_dir: Path | None = None) -> None:
+    """Create deterministic 512x512 studio DC monogram avatar on cool-graphite grain."""
+    font_path = Path(__file__).resolve().parents[1] / "fonts" / "SchibstedGrotesk-Variable.ttf"
+    if not font_path.exists():
+        raise FileNotFoundError(f"Missing required display font: {font_path}")
 
     size = 512
-    im = Image.open(cutout_path).convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
-    rgba = np.array(im, dtype=np.float32)
-    rgb = rgba[:, :, :3]
-    alpha = rgba[:, :, 3] / 255.0
+    ss = 4
+    hi = size * ss
 
-    a_u8 = (alpha * 255.0).astype(np.uint8)
-    eroded = cv2.erode(a_u8, np.ones((2, 2), np.uint8), iterations=1).astype(np.float32) / 255.0
-    alpha_clean = cv2.GaussianBlur(eroded, (3, 3), 0.75)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    dist = np.sqrt((xx - size * 0.30) ** 2 + (yy - size * 0.28) ** 2) / (size * 0.90)
+    t = np.clip(1.0 - dist, 0.0, 1.0)
+    falloff = (t * t * (3.0 - 2.0 * t)) ** 1.35
 
-    fg_mask = alpha_clean > 0.5
-    rgb_bal = rgb.copy()
-    rgb_bal[:, :, 0] *= 0.94
-    rgb_bal[:, :, 1] *= 0.99
-    rgb_bal[:, :, 2] *= 1.09
-    rgb_bal = np.clip(rgb_bal, 0.0, 255.0)
+    base = np.array([9.0, 9.0, 11.0], dtype=np.float32)
+    peak = np.array([46.0, 56.0, 70.0], dtype=np.float32)
+    bg = base[None, None, :] + (peak - base)[None, None, :] * falloff[:, :, None]
 
-    r, g, b = rgb_bal[:, :, 0], rgb_bal[:, :, 1], rgb_bal[:, :, 2]
-    yy, xx = np.mgrid[0:size, 0:size]
-    lens_zone = (xx > size * 0.52) & (xx < size * 0.73) & (yy > size * 0.36) & (yy < size * 0.50)
-    glare = np.clip((b - np.maximum(r, g) * 0.95) - 18.0, 0.0, 255.0)
-    glare = cv2.GaussianBlur((glare * lens_zone.astype(np.float32)), (9, 9), 2.5)
-    g_w = np.clip(glare / 60.0, 0.0, 0.75)
-    rgb_bal[:, :, 2] = np.clip(b - glare * 0.85, 0.0, 255.0)
-    rgb_bal[:, :, 1] = np.clip(g - glare * 0.25, 0.0, 255.0)
-    rgb_bal[:, :, 0] = np.clip(r + g_w * 6.0, 0.0, 255.0)
+    r_center = np.sqrt((xx - size * 0.5) ** 2 + (yy - size * 0.5) ** 2) / (size * 0.5)
+    vig = np.clip((r_center - 0.55) / 0.45, 0.0, 1.0)
+    bg = bg * (1.0 - 0.16 * (vig[:, :, None] ** 1.6))
 
-    bgr_u8 = np.clip(rgb_bal[:, :, ::-1], 0, 255).astype(np.uint8)
-    lab = cv2.cvtColor(bgr_u8, cv2.COLOR_BGR2LAB).astype(np.float32)
-    l_ch = lab[:, :, 0]
-    l_norm = l_ch / 255.0
-    l_adj = np.clip(np.power(l_norm, 0.93) * 1.03, 0.0, 1.0) * 255.0
-    lab[:, :, 0] = np.where(fg_mask, l_adj, l_ch)
-    lab[:, :, 1] = 128.0 + (lab[:, :, 1] - 128.0) * 0.90
-    lab[:, :, 2] = 128.0 + (lab[:, :, 2] - 128.0) * 0.86
-    fg_rgb = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)[:, :, ::-1].astype(
-        np.float32
-    )
+    rng = np.random.default_rng(101)
+    grain = rng.normal(0.0, 2.35, (size, size, 1)).astype(np.float32)
+    ground = np.clip(bg + grain, 0.0, 255.0)
 
-    dist = np.sqrt(((xx - size * 0.50) / (size * 0.58)) ** 2 + ((yy - size * 0.42) / (size * 0.58)) ** 2)
-    falloff = np.clip(1.0 - dist * dist, 0.0, 1.0)
-    bg_center = np.array([50.0, 56.0, 66.0], dtype=np.float32)
-    bg_edge = np.array([22.0, 26.0, 33.0], dtype=np.float32)
-    bg = bg_edge[None, None, :] + (bg_center - bg_edge)[None, None, :] * falloff[:, :, None]
+    canvas = Image.new("L", (hi, hi), 0)
+    draw = ImageDraw.Draw(canvas)
+    font = ImageFont.truetype(str(font_path), 780)
+    font.set_variation_by_axes([700])
 
-    a3 = alpha_clean[:, :, None]
-    comp = bg * (1.0 - a3) + fg_rgb * a3
-    rng = np.random.default_rng(202611)
-    comp = np.clip(comp + rng.normal(0.0, 1.2, comp.shape), 0.0, 255.0).astype(np.uint8)
-    Image.fromarray(comp).save(out_path, format="PNG", optimize=True)
+    track = -24
+    b_d = draw.textbbox((0, 0), "D", font=font)
+    b_c = draw.textbbox((0, 0), "C", font=font)
+    w_d = b_d[2] - b_d[0]
+    w_c = b_c[2] - b_c[0]
+    total_w = w_d + track + w_c
+
+    x_d = (hi - total_w) / 2.0 - b_d[0]
+    x_c = (hi - total_w) / 2.0 + w_d + track - b_c[0]
+    cap_top = min(b_d[1], b_c[1])
+    cap_bot = max(b_d[3], b_c[3])
+    y_pos = (hi - (cap_bot - cap_top)) / 2.0 - cap_top - 6
+
+    draw.text((x_d, y_pos), "D", fill=255, font=font)
+    draw.text((x_c, y_pos), "C", fill=255, font=font)
+
+    a_512 = canvas.resize((size, size), Image.Resampling.LANCZOS)
+    alpha = (np.array(a_512, dtype=np.float32) / 255.0)[:, :, None]
+    ink = np.array([242.0, 241.0, 236.0], dtype=np.float32)[None, None, :]
+    comp = np.clip(ground * (1.0 - alpha) + ink * alpha, 0.0, 255.0).astype(np.uint8)
+    Image.fromarray(comp, mode="RGB").save(out_path, format="PNG", optimize=True)

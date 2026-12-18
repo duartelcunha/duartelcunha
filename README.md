@@ -1,4 +1,7 @@
-<img src="assets/bridge.svg" width="100%" alt="Duarte Cunha, AI and automation engineer at Deleg8lab">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/bridge-still.svg">
+  <img src="assets/bridge.svg" width="100%" alt="Duarte Cunha, AI and automation engineer at Deleg8lab">
+</picture>
 
 ## At Deleg8lab
 
@@ -8,7 +11,12 @@ I’ve worked on education platforms, including one in production. I also build 
 
 ## Personal projects
 
-<img src="assets/projects.svg" width="100%" alt="Seven projects. Open the list below for descriptions and technologies.">
+<picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="assets/projects-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects-still.svg">
+  <source media="(max-width: 700px)" srcset="assets/projects-mobile.svg">
+  <img src="assets/projects.svg" width="100%" alt="Seven projects. Open the list below for descriptions and technologies.">
+</picture>
 
 [Racks](https://github.com/duartelcunha/Racks) · [SimpleCAD](https://github.com/duartelcunha/SimpleCAD)
 
